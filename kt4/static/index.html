@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Поиск заказа по id</h1>
+  <input id="orderId" placeholder="Введите id заказа">
+  <button onclick="getOrder()">Найти</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function getOrder() {
+      const id = document.getElementById("orderId").value;
+      const response = await fetch("/order?id=" + encodeURIComponent(id));
+      const result = document.getElementById("result");
+      if (!response.ok) {
+        result.textContent = "Заказ не найден";
+        return;
+      }
+      const order = await response.json();
+      result.textContent = JSON.stringify(order, null, 2);
+    }
+  </script>
+</body>
+</html>
